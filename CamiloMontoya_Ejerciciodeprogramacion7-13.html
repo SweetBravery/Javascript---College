@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 7-13</title>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        <form id="form">
+            <label for="article1">Articulo 1</label>
+            <input id= "article1" type="number" min="0">
+            <br><br>
+            <label for="article2">Articulo 2</label>
+            <input id= "article2" type="number" min="0">
+            <br><br>
+            <label for="article3">Articulo 3</label>
+            <input id= "article3" type="number" min="0">
+            <br><br>
+            <label for="article4">Articulo 4</label>
+            <input id= "article4" type="number" min="0">
+            <br><br>
+            <button type="submit">Calcular</button>
+        </form>
+
+        <script>
+            document.getElementById("form").addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                var total, ingresos;
+
+                const precios = [239.99, 129.75, 99.95, 350.89];
+
+                let pedido = {
+                    art1: Number(document.getElementById("article1").value),
+                    art2: Number(document.getElementById("article2").value),
+                    art3: Number(document.getElementById("article3").value),
+                    art4: Number(document.getElementById("article4").value)
+                };
+
+                total = pedido.art1 * precios[0] + pedido.art2 * precios[1] + pedido.art3 * precios[2] + pedido.art4 * precios[3];
+                ingresos = 200 + 0.09 * total;
+
+                document.writeln("<h1>Los ingresos son de " + ingresos + "</h1>");
+            })
+        </script>
+    </body>
+</html>

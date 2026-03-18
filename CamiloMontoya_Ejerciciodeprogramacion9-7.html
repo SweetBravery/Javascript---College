@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 9-7</title>
+        <meta charset="utf-8">
+        <script>
+            function iniciar() {
+                var boton = document.getElementById("calcular");
+                boton.addEventListener("click", mostrarResultado, false);
+            }
+
+            function mostrarResultado() {
+                var campoEntrada = document.getElementById("radio_circulo");
+                var radio = parseFloat(campoEntrada.value);
+                var resultado = document.getElementById("resultado");
+                resultado.innerHTML = "El area del circulo es: " + areaCirculo(radio);
+            }
+
+            function areaCirculo(radio) {
+                return (2 * Math.PI * Math.pow(radio, 2));
+            }
+
+            window.addEventListener("load", iniciar, false);
+        </script>
+    </head>
+    <body>
+        <form action="#">
+            <p>
+                <label for="radio_circulo">Ingrese el radio circulo para calcular el area: </label>
+                <input id="radio_circulo" type="number">
+                <input id="calcular" type="button" value="calcular">
+            </p>
+        </form>
+            <p id="resultado"></p>
+    </body>
+</html>

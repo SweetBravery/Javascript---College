@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 12-6</title>
+        <meta charset="utf-8">
+        <style>
+            p {
+                font-size: 5em;
+                
+            }
+        </style>
+        <script>
+            function iniciar() {
+                var nodo_body = document.body;
+                var nodo_p = document.getElementById("texto");
+                var boton = document.getElementById("procesar");
+
+                var nodo_form = document.forms["formulario"];
+                var nodo_input1 = nodo_form["input1"];
+                var nodo_input2 = nodo_form["input2"];
+
+                boton.addEventListener("click", function() {
+                    //cambio de color background del body
+                    nodo_body.setAttribute("style", "background: " + nodo_input1.value + ";");
+
+                    nodo_p.style.fontFamily = nodo_input2.value
+                }, false)
+
+            }
+            window.addEventListener("load", iniciar, false);
+        </script>
+    </head>
+    <body>
+        <form action="#" id="formulario">
+            <label for="color">Elija un color: </label>
+            <input name="input1" type="color" id="color">
+            <label for="seleccionar_fuente">Elija su fuente: </label>
+            <select name="input2" id="seleccionar_fuente">
+                <option value="sans-serif">sans-serif</option>
+                <option value="serif">serif</option>
+            </select>
+            <input type="button" id="procesar" value="cambiar">
+        </form>
+        <p id="texto">Sample Text</p>
+    </body>
+</html>

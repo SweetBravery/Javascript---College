@@ -1,0 +1,31 @@
+[Instrucción]: Escriba consultas de SQL para la base de datos Boos que
+realicen cada una de las siguentes tareas:
+
+a) Seleccionar todos los autores de la tabla authors con las columnas en
+el orden LastName, FirstName, y AuthorID. 
+
+b) Seleccionar un autor específico y listar todos los libros para ese autor.
+Inlcuir el título, año, número ISBN. Ordenas la información alfabéticamente por
+título.
+
+c) Agregar un nuevo autor a la tabla Authors.
+
+d) Agregar un nuevo título para un autor (recuerde que el libro debe tener una
+entrada en la tabla AuthorISBN)
+
+[Respuestas]:
+
+a) SELECT LastName, FirstName, AuthorID FROM Authors ORDER BY 
+    LastName, FirstName, AuthorID;
+
+b) Select Titles.Title, Titles.Copyright, Titles.ISBN
+    FROM Authors
+    INNER JOIN AuthorISBN ON Authors.AuthorID = AuthorISBN.AuthorID
+    INNER JOIN Titles ON AuthorISBN.ISBN = Titles.ISBN
+    WHERE Authors.AuthorID = 1
+    ORDER BY Title.Title ASC;
+
+c) INSERT INTO Authors (FirstName, LastName) VALUES ('Daniel', 'Reeds');
+
+d) INSERT INTO Titles (ISBN, Title, EditionNumber, Copyright) Values ('0162404168', 'JavaScript How to Program', '10', '2008')
+    INSERT INTO Author (1, '0162404168');

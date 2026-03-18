@@ -1,0 +1,17 @@
+<?xml-stylesheet type="text/xsl" href="nutricion.xsl"?>
+<galleta>
+    <nombre>Galletas Grandma White</nombre>
+    <tamaño>1 porción</tamaño>
+    <nutricional>
+        <calorias unidades="c">260</calorias>
+        <calorias_grasa unidades="c">100</calorias_grasa>
+        <grasa_total unidades="g">11</grasa_total>
+        <grasa_saturada unidades="g">2</grasa_saturada>
+        <colesterol unidades="mg">5</colesterol>
+        <sodio unidades="mg">210</sodio>
+        <carbohidratos_totales unidades="g">36</carbohidratos_totales>
+        <fibra unidades="g">2</fibra>
+        <azucares unidades="g">15</azucares>
+        <proteina unidades="g">5</proteina>
+    </nutricional>
+</galleta>

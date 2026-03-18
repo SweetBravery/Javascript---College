@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 9-17</title>
+        <meta charset = "utf-8">
+        <script>
+            function iniciar() {
+                var boton1 = document.getElementById("calcular_celsius");
+                var boton2 = document.getElementById("calcular_fahrenheit");
+
+                boton1.addEventListener("click", function() {
+                    let temp = obtenerTemperatura();
+                    temp = Celsius(temp).toFixed(2);
+                    mostrarResultado(temp + " grados Celsius");
+                }, false);
+                boton2.addEventListener("click", function () {
+                    let temp = obtenerTemperatura();
+                    temp = Fahrenheit(temp).toFixed(2);
+                    mostrarResultado(temp + " grados Fahrenheit");
+                }, false);
+            }
+
+            function obtenerTemperatura() {
+                var temperatura = document.getElementById("temperatura");
+                temperatura = parseInt(temperatura.value);
+                return temperatura
+            }
+
+            function mostrarResultado(placeholder) {
+                var resultado = document.getElementById("resultado");
+                resultado.innerHTML = "La temperatura es: " + placeholder
+            }
+
+            function Celsius(fahrenheit) {
+                return (5.0 / 9.0 * (fahrenheit - 32));
+            }
+
+            function Fahrenheit(celsius) {
+                return (9.0 / 5.0 * celsius + 32);
+            }
+
+             window.addEventListener("load", iniciar, false);
+        </script>
+    </head>
+    <body>
+        <form action="#">
+            <p>
+                <label for="temperatura">Ingrese su temperatura: </label>
+                <input id="temperatura" type="number">
+                <input id="calcular_celsius" type="button" value=" Convertir a Celsius">
+                <input id="calcular_fahrenheit" type="button" value=" Convertir a Fahrenheit">
+            </p>
+        </form>
+        <p id="resultado"></p>
+    </body>
+</html>

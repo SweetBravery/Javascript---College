@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 14-16</title>
+        <meta charset="utf-8">
+        <script>
+            function inicializar() {
+                var canvas = document.getElementById("canvas");
+                var ctx = canvas.getContext("2d");
+
+                rectRedondeado(ctx, 0, 100, 100, 15, "yellow", "royalblue");
+                rectRedondeado(ctx, 120, 140, 80, 30, "red", "purple");
+            }
+
+            function rectRedondeado(ctx, d, w, h, r, fill, stroke) {
+                //posición de origen del rectangulo
+                var x = 15 + d;
+                var y = 5 + d;
+
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                ctx.strokeStyle = stroke;
+                ctx.lineWidth = 6;
+                ctx.stroke();
+            }
+
+            window.addEventListener("load", inicializar, false);
+        </script>
+    </head>
+    <body>
+        <canvas id="canvas" height="500px" width="500px"></canvas>
+    </body>
+</html>

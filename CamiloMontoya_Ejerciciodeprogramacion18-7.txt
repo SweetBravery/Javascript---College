@@ -1,0 +1,13 @@
+[Instrucción]: Corria cada una de las siguentes instrucciones de SQL
+que hacen referencia a la base de datos Books.
+
+a) SELECT firstName FROM Author WHERE authorID = 3
+b) SELECT isbn, title FROM Titles ORDER WITH title DESC
+c) INSERT INTO Authors (authorID, firstname, lastname) VALUES ("2", "Jane", "Doe")
+
+Respuestas:
+
+a) SELECT FirstName FROM Authors WHERE AuthorID = 3;
+b) SELECT ISBN, Title FROM Titles ORDER BY Title Desc;
+c) INSERT INTO Authors (AuthorID, FirstName, LastName) VALUES (2, 'Jane', 'Doe');
+

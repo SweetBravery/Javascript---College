@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 11-13</title>
+        <meta charset="utf-8">
+        <script>
+            var posicion = undefined;
+            var flag = true;
+            var contador = 0;
+
+            function procesar() {
+                var input1 = document.getElementById("texto").value;
+                var input2 = document.getElementById("caracter").value;
+
+                posicion = input1.indexOf(input2);
+
+                while (flag === true) {
+                    if (posicion === -1) {
+                        break;
+                    }
+                    else {
+                        document.writeln("<p>Encontrado en posición " + (posicion + 1) + ".</p>");
+                        contador++;
+                        posicion = input1.indexOf(input2, posicion + 1);
+                    }
+                }
+                document.writeln("<br>");
+                document.writeln("<p>Numero total de ocurrencias de '" + input2 + "' es de " + contador + ".</p>");
+            }
+        </script>
+    </head>
+    <body>
+        <input type="text" id="texto">
+        <input type="text" id="caracter">
+        <button onclick="procesar()">Procesar</button>
+    </body>
+</html>

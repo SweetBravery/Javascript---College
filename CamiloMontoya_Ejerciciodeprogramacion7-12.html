@@ -1,0 +1,39 @@
+<!DOCTYPE html5>
+<head>
+    <title>Ejercicio 7-12</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <script>
+        let cliente = {
+            numero_cuenta: undefined,
+            saldo_inicio: undefined,
+            total_cargos: undefined, 
+            total_creditos: undefined, 
+            limite_credito: undefined
+        };
+
+        var nuevo_saldo = undefined
+
+        var prompt1 = window.prompt("Número cuenta: ");
+        var prompt2 = window.prompt("Saldo inicio: ");
+        var prompt3 = window.prompt("Total de cargos: ");
+        var prompt4 = window.prompt("Total de crédito: ");
+        var prompt5 = window.prompt("Límite de crédito: ");
+
+        cliente.numero_cuenta = parseInt(prompt1);
+        cliente.saldo_inicio = parseInt(prompt2);
+        cliente.total_cargos = parseInt(prompt3);
+        cliente.total_creditos = parseInt(prompt4);
+        cliente.limite_credito = parseInt(prompt5);
+
+        nuevo_saldo = cliente.saldo_inicio + cliente.total_cargos - cliente.total_creditos;
+
+        if (nuevo_saldo < cliente.limite_credito) {
+            document.writeln("<h1>El nuevo saldo es " + nuevo_saldo + "</h1>");
+        }
+        else {
+            document.writeln("<h1>Se excedió el límite de su crédito</h1>");
+        }
+    </script>
+</body>

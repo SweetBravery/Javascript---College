@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Ejercicio 12-3</title>
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            h1 {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                text-align: center;
+            }
+            p a {
+                color: darkred;
+            }
+            ul {
+                font-size: .9em;
+            }
+            li {
+                display: inline;
+                list-style-type: none;
+                border-right: 1px solid gray;
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+            li:first-child {
+                padding-left: 0px;
+            }
+            li:last-child {
+                border-right: none;
+            }
+            a {
+                text-decoration: none;
+            }
+            a:hover {
+                text-decoration: underline;
+            }
+        </style>
+        <!--
+        <script> 
+            function procesarVinculos() {
+                var listaVinculos = document.links; // obtiene los vinculos del doc
+                var contenido = "<ul>";
+                //concatenar cada vinculo a contenido
+                for (var i = 0; i < listaVinculos.length; i++) {
+                    var vinculoActual = listaVinculos[i];
+                    contenido += "<li><a href='" + vinculoActual.href + "'>" + vinculoActual.innerHTML + "</a></li>";
+                }
+                contenido += "</ul>";
+                document.getElementById("vinculos").innerHTML = contenido;
+            }
+            window.addEventListener("load", procesarVinculos, false);
+        </script>
+        -->
+        <script>
+            function procesarVinculos() {
+                var nodo_background = document.body;
+                nodo_background.setAttribute("style", "background: red;")
+
+                var nodo_listaVinculos = document.links;
+                for (let i = 0; i < nodo_listaVinculos.length; i++) {
+                    let nodo_actual = nodo_listaVinculos[i];
+                    nodo_actual.setAttribute("style", "background: yellow; color: black; font-weight: bold;");
+                }
+            }
+            window.addEventListener("load", procesarVinculos, false);
+        </script>
+    </head>
+    <body>
+        <h1>Centros de recursos de Dietel</h1>
+        <p>
+            <a href="https://www.deitel.com/">El sitio web de Deitel</a>
+            contiene una creciente 
+            <a href="https://www.deitel.com/ResourceCenters.html"></a>
+            lista de Centros de recursos que se relacionan con los temas cubiertos en este libro, 
+            <a href="http://www.deitel.com/books/iw3htp5">Cómo programar en Internet y World Wide Web, 5ta edición</a>
+            Tenemos centros de recursos sobre
+            <a href="http://www.deitel.com/Web2.0">Web 2.0</a>,
+            <a href="http://www.deitel.com/Firefox">Firefox</a>, e
+            <a href = "http://www.deitel.com/IE9">Internet Explorer 9</a>,
+            <a href = "http://www.deitel.com/HTML5">HTML5</a>, y
+            <a href = "http://www.deitel.com/JavaScript">JavaScript</a>.
+            Esté atento a los nuevos centros de recursos relacionados.
+        </p>
+        <p>
+            Vínculos en esta página:
+        </p>
+        <div id="vinculos"></div>
+    </body>
+</html>

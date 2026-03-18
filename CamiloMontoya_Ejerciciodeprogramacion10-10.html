@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 10-10</title>
+        <meta charset="utf-8">
+        <script>
+            let a = [];
+            let index = undefined;
+
+            function iniciar() {
+                var boton1 = document.getElementById("crear");
+                var boton2 = document.getElementById("añadir");
+                var boton3 = document.getElementById("calcular");
+        
+                var table = document.getElementById("tabla");
+
+                boton1.addEventListener("click", crear, false);
+                boton2.addEventListener("click", agregar, false);
+                boton3.addEventListener("click", calcular, false);
+            }
+
+            function crear() {
+                let input1 = parseInt(document.getElementById("num_empleados").value);
+                if (input1 !== null || undefined) {
+                    a = new Array(input1);
+                }
+                index = 0;
+            }
+
+            function agregar() {
+                let input2 = parseFloat(document.getElementById("venta_empleado").value);
+
+                if (index < a.length) {
+                    let paga_ventas = (200 + (input2 * 0.09))
+                    a[index] = paga_ventas;
+                    index++;
+                }
+                else {
+                    return;
+                }
+            }
+
+            function calcular() {
+                let lim_inf = 200;
+                let lim_sup = 299;
+
+                document.writeln("<table border='1'>");
+                document.writeln("<tr><th>Rango</th><th>Cantidad</th></tr>");
+
+                //loop tabla
+                for (let i = 0; i < 8; i++) {
+                    let contador = 0;
+
+                    for (let j = 0; j < a.length; j++) {
+                        let valor = a[j]
+                        if (lim_inf <= valor && valor <= lim_sup) {
+                            contador++;
+                        }
+                        else {
+                            continue;
+                        }
+                    }
+
+                    //imptimir fila tabla
+                    document.writeln("<tr><td>" + lim_inf + " - " + lim_sup + "</td><td>" + contador + "</td></tr>");
+
+                    lim_inf += 100;
+                    lim_sup += 100;
+                }
+
+                contador_ultimo = 0
+                for (let j = 0; j <a.length; j++) {
+                    if(a[j] >= 1000) {
+                        contador_ultimo++;
+                    }
+                }
+
+                document.writeln("<tr><td>1000+</td><td>" + contador_ultimo + "</td></tr>");
+                document.writeln("</table>");
+            }
+
+            window.addEventListener("load", iniciar, false)
+        </script>
+    </head>
+    <body>
+        <form action="#">
+            <label for="num_empleados">Ingrese num empleados</label>
+            <input id="num_empleados" type="number">
+            <input id="crear" value="crear" type="button">
+
+            <label for="venta_empleado">Ingrese venta de empleado</label>
+            <input id="venta_empleado" type="number">
+            <input id="añadir" value= "añadir" type="button">
+
+            <input id="calcular" value="calcular" type="button">
+        </form>
+    </body>
+</html>

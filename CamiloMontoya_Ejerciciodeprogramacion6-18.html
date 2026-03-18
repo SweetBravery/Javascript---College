@@ -1,0 +1,35 @@
+<!DOCTYPE html5>
+<head>
+    <title>Ejercicio 6-18</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <script>
+        var num1;
+        var num2;
+        var num3;
+
+        var suma, promedio, producto, menor, mayor;
+
+        var prompt1 = window.prompt("Escriba el primer numero");
+        var prompt2 = window.prompt("Escriba el segundo numero");
+        var prompt3 = window.prompt("Escriba el tercer numero");
+
+        num1 = parseInt(prompt1);
+        num2 = parseInt(prompt2);
+        num3 = parseInt(prompt3);
+
+        suma = num1 + num2 + num3;
+        promedio = suma / 3;
+        producto = num1 * num2 * num3;
+        menor = Math.min(num1, num2, num3);
+        mayor = Math.max(num1, num2, num3);
+
+
+        document.writeln("<h1>La suma es " + suma + "</h1>");
+        document.writeln("<h1>El promedio es " + promedio + "</h1>");
+        document.writeln("<h1>El producto es " + producto + "</h1>");
+        document.writeln("<h1>El mayor es " + mayor + "</h1>");
+        document.writeln("<h1>El menor es " + menor + "</h1>");
+    </script>
+</body>

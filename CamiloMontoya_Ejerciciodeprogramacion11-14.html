@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 11-14</title>
+        <meta charset="utf-8">
+        <script>
+            function main() {
+                var alfabeto = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l',
+                    'm', 'n', 'ñ', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
+                let matriz = alfabeto.map(item => [item, 0]);
+
+                var textarea = document.getElementById("resultado");
+                var output = "";
+
+                for (i = 0; i < matriz.length; i++) {
+                    matriz[i][1] = procesar(matriz[i][0]);
+                    output += "letra: " + matriz[i][0] + " / cantidad: " + matriz[i][1] + " / \n";
+                }
+
+                textarea.value = output;
+            }
+
+            function procesar(char) {
+                var posicion = undefined;
+                var flag = true;
+                var contador = 0;
+
+                var input1 = document.getElementById("texto").value;
+                input1 = input1.toLowerCase();
+
+                posicion = input1.indexOf(char);
+
+                while (flag === true) {
+                    if (posicion === -1) {
+                        break;
+                    }
+                    else {
+                        contador++;
+                        posicion = input1.indexOf(char, posicion + 1);
+                    }
+                }
+                return contador;
+            }
+        </script>
+    </head>
+    <body>
+        <input type="text" id="texto">
+        <button onclick="main()">Procesar</button>
+        <br>
+        <textarea id="resultado" rows="27" cols="40" readonly></textarea>
+    </body>
+</html>

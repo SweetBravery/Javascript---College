@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ejercicio 14-5</title>
+        <meta charset="utf-8">
+        <script>
+            function inicializar() {
+                var canvas = document.getElementById("canvas");
+                var context = canvas.getContext("2d");
+                texto(canvas, context);
+            }
+    
+            function texto(canvas, context) {
+                context.font = "50px Arial";
+                context.fillStyle = "black";
+                context.shadowOffsetX = 2;
+                context.shadowOffsetY = 5;
+                context.shadowBlur = 6;
+                context.shadowColor = "gray";
+                context.fillText("Canvas HTML5", 20, 70);
+            }
+
+            window.addEventListener("load", inicializar, false);
+        </script>
+    </head>
+    <body>
+        <canvas id="canvas" width="500" height="500"></canvas>
+    </body>
+</html>
